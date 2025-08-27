@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun - 27 Agustus 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #dbeafe 100%);
+            min-height: 100vh;
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .elegant-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 30%, #059669 70%, #047857 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #2563eb;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #2563eb; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 py-8">
+    <div class="text-center max-w-4xl mx-auto">
+        <!-- Animated Header Section -->
+        <div class="mb-12 slide-in">
+            <div class="floating mb-6 relative">
+                <div class="w-28 h-28 bg-gradient-to-r from-blue-600 via-indigo-700 to-emerald-600 rounded-full mx-auto flex items-center justify-center text-white text-5xl pulse">
+                    🎯
+                </div>
+                <div class="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-sm font-bold">
+                    +1
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold gradient-text elegant-font mb-4 typewriter">
+                Selamat Ulang Tahun madaa!
+            </h1>
+            <p class="text-xl text-gray-600 font-medium">27 Agustus 2025 - Hari Spesialmu</p>
+            <div class="w-32 h-1 bg-gradient-to-r from-blue-600 to-emerald-600 mx-auto mt-6 rounded-full"></div>
+        </div>
+
+        <!-- Animated Countdown Timer -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-2xl mb-12 border-2 border-gray-100 card-hover">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6 elegant-font">⏳ Menuju Momen Spesial</h2>
+            <div id="countdown" class="grid grid-cols-4 gap-6 text-center max-w-md mx-auto">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-xl p-5 border border-blue-200 shadow-sm">
+                    <div class="text-3xl font-bold text-blue-700" id="days">00</div>
+                    <div class="text-sm text-blue-600 font-medium mt-2">Hari</div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-xl p-5 border border-green-200 shadow-sm">
+                    <div class="text-3xl font-bold text-green-700" id="hours">00</div>
+                    <div class="text-sm text-green-600 font-medium mt-2">Jam</div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-violet-100 rounded-xl p-5 border border-purple-200 shadow-sm">
+                    <div class="text-3xl font-bold text-purple-700" id="minutes">00</div>
+                    <div class="text-sm text-purple-600 font-medium mt-2">Menit</div>
+                </div>
+                <div class="bg-gradient-to-br from-orange-50 to-amber-100 rounded-xl p-5 border border-orange-200 shadow-sm">
+                    <div class="text-3xl font-bold text-orange-700" id="seconds">00</div>
+                    <div class="text-sm text-orange-600 font-medium mt-2">Detik</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Memories Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-6 text-white shadow-xl card-hover transform hover:scale-105">
+                <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto pulse">
+                    📸
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Momen Berharga</h3>
+                <p class="text-blue-100">Setiap kenangan bersamamu adalah sesuatu yang spesial dan berarti</p>
+                <button onclick="showMemory()" class="mt-4 bg-white text-blue-600 px-4 py-2 rounded-lg font-medium hover:bg-blue-50 transition-all">
+                    Lihat Kenangan
+                </button>
+            </div>
+            
+            <div class="bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl p-6 text-white shadow-xl card-hover transform hover:scale-105">
+                <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto pulse">
+                    🌟
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Pencapaian Hebat</h3>
+                <p class="text-green-100">Selamat atas segala hal yang telah kau raih di tahun ini</p>
+                <button onclick="showAchievement()" class="mt-4 bg-white text-green-600 px-4 py-2 rounded-lg font-medium hover:bg-green-50 transition-all">
+                    Lihat Pencapaian
+                </button>
+            </div>
+        </div>
+
+        <!-- Interactive Surprises with Cards -->
+        <div class="bg-gradient-to-r from-slate-800 via-gray-800 to-slate-900 rounded-2xl p-8 text-white mb-12 shadow-2xl">
+            <h2 class="text-2xl font-semibold mb-8 elegant-font">🎁 Kejutan Spesial untukmu!</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-6 text-center cursor-pointer hover:scale-105 transition-all duration-300 transform" onclick="showMessage(1)">
+                    <div class="text-4xl mb-4 pulse">💬</div>
+                    <h4 class="font-semibold mb-2">Pesan Rahasia</h4>
+                    <p class="text-blue-200 text-sm">Buka pesan khusus untukmu</p>
+                    <div class="mt-3 w-6 h-6 bg-yellow-400 rounded-full mx-auto"></div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-600 to-emerald-700 rounded-2xl p-6 text-center cursor-pointer hover:scale-105 transition-all duration-300 transform" onclick="showMessage(2)">
+                    <div class="text-4xl mb-4 pulse">🎯</div>
+                    <h4 class="font-semibold mb-2">Target 2026</h4>
+                    <p class="text-green-200 text-sm">Goals tahun depan</p>
+                    <div class="mt-3 w-6 h-6 bg-yellow-400 rounded-full mx-auto"></div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-600 to-violet-700 rounded-2xl p-6 text-center cursor-pointer hover:scale-105 transition-all duration-300 transform" onclick="showMessage(3)">
+                    <div class="text-4xl mb-4 pulse">✨</div>
+                    <h4 class="font-semibold mb-2">Apresiasi</h4>
+                    <p class="text-purple-200 text-sm">Penghargaan khusus</p>
+                    <div class="mt-3 w-6 h-6 bg-yellow-400 rounded-full mx-auto"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Personal Message -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-2xl border-2 border-gray-100 mb-12 card-hover">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6 elegant-font gradient-text">✨ Untukmu di Hari Spesial Ini</h2>
+            
+            <div class="text-left text-gray-700 leading-relaxed space-y-4 text-lg">
+                <p class="slide-in" style="animation-delay: 0.2s;">
+                    Di ulang tahunmu yang ke <span class="font-bold text-blue-600">20</span>, aku ingin mengucapkan selamat untuk pria hebat yang kukenal. 
+                    Terima kasih telah menjadi pribadi yang menginspirasi dan memberikan yang terbaik dalam segala hal.
+                </p>
+                
+                <p class="slide-in" style="animation-delay: 0.4s;">
+                    Tahun ini adalah bukti dari kerja keras. Setiap pencapaian, 
+                    baik besar maupun kecil, patut untuk diapresiasi dan dibanggakan.
+                </p>
+                
+                <p class="slide-in" style="animation-delay: 0.6s;">
+                    Semoga di tahun yang baru ini, kamu terus berkembang, mencapai lebih banyak hal, dan menemukan 
+                    kebahagiaan dalam setiap langkah perjalananmu.
+                </p>
+            </div>
+        </div>
+
+        <!-- Interactive Footer -->
+        <div class="text-center">
+            <div class="w-14 h-14 bg-gradient-to-r from-blue-600 to-emerald-600 rounded-full mx-auto flex items-center justify-center text-white text-xl mb-4 pulse">
+                ✓
+            </div>
+            <p class="text-gray-600 font-medium">Dibuat dengan apresiasi dan penghormatan</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <button onclick="playConfetti()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                    🎊 Konfeti
+                </button>
+                <button onclick="shareMessage()" class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg hover:bg-blue-200 transition-colors">
+                    📤 Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="fixed inset-0 modal-overlay hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 opacity-0 transition-all duration-300">
+            <div id="modalContent" class="text-center"></div>
+            <button onclick="closeModal()" class="mt-6 bg-gradient-to-r from-blue-600 to-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-emerald-700 transition-all w-full">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            const targetDate = new Date('August 27, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Message functions
+        function showMessage(type) {
+            const modal = document.getElementById('messageModal');
+            const content = document.getElementById('modalContent');
+            const modalContent = modal.querySelector('div > div');
+            
+            const messages = {
+                1: {
+                    title: "💬 Pesan Rahasia",
+                    content: `Aku selalu mengagumi semangat yang kamu tunjukkan. Teruslah menjadi versi terbaik dari dirimu sendiri - pantang menyerah dan selalu berusaha!`,
+                    color: "blue"
+                },
+                2: {
+                    title: "🎯 Target",
+                    content: `Semoga, mada bisa mencapai:\n\n• 🚀 [Target pencaian youtube kamu]\n• 💪 [Target bisa lari pagi]\n• 📚 [Target bisa jadi coumlaude]`,
+                    color: "green"
+                },
+                3: {
+                    title: "🏆 Penghargaan Khusus",
+                    content: `Untuk semua kerja keras dan pencapaianmu tahun ini, kamu pantas mendapatkan apresiasi tertinggi. Teruslah berjuang dan jangan pernah berhenti bermimpi!`,
+                    color: "purple"
+                }
+            };
+            
+            const message = messages[type];
+            content.innerHTML = `
+                <div class="text-5xl mb-4">${message.title.split(' ')[0]}</div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">${message.title.split(' ').slice(1).join(' ')}</h3>
+                <p class="text-gray-600 whitespace-pre-line leading-relaxed">${message.content}</p>
+            `;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.style.transform = 'scale(1)';
+                modalContent.style.opacity = '1';
+            }, 100);
+        }
+        
+        function showMemory() {
+            showMessage(1);
+        }
+        
+        function showAchievement() {
+            showMessage(3);
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('messageModal');
+            const modalContent = modal.querySelector('div > div');
+            modalContent.style.transform = 'scale(0.95)';
+            modalContent.style.opacity = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+        
+        // Celebration functions
+        function celebrate() {
+            playConfetti();
+            setTimeout(() => {
+                showMessage(Math.floor(Math.random() * 3) + 1);
+            }, 1000);
+        }
+        
+        function playConfetti() {
+            for (let i = 0; i < 30; i++) {
+                createConfetti();
+            }
+        }
+        
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            confetti.style.borderRadius = '50%';
+            document.body.appendChild(confetti);
+            
+            const animation = confetti.animate([
+                { transform: 'translateY(-100vh) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'cubic-bezier(0.1, 0.8, 0.1, 1)'
+            });
+            
+            animation.onfinish = () => confetti.remove();
+        }
+        
+        function shareMessage() {
+            alert('Fitur share akan mengirimkan link website ini ke teman-teman!');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('messageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Add animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0) scale(1)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all interactive elements
+            document.querySelectorAll('.card-hover, #countdown > div, .bg-white').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px) scale(0.95)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+            
+            // Initial confetti
+            setTimeout(playConfetti, 1500);
+        });
+    </script>
+</body>
+</html>
